@@ -16,6 +16,11 @@ Required:
 Optional:
     - active
     - file_format
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -34,6 +39,12 @@ EOT
       container_id     = string
       root_folder_path = string
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

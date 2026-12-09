@@ -18,5 +18,15 @@ resource "azurerm_subscription_cost_management_export" "subscription_cost_manage
     container_id     = each.value.export_data_storage_location.container_id
     root_folder_path = each.value.export_data_storage_location.root_folder_path
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
